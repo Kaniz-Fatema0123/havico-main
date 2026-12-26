@@ -61,75 +61,8 @@ Havico uses a modern full-stack JavaScript architecture:
 
 For implementation details, request flow, database decisions, and module structure, see [ARCHITECTURE.md](ARCHITECTURE.md).
 
-## Run locally
 
-**Requirements:** Node.js 20 or newer, MySQL 8 or compatible, and a Firebase project.
 
-### 1. Create the database
-
-```sql
-CREATE DATABASE havico CHARACTER SET utf8mb4;
-CREATE USER 'havico'@'localhost' IDENTIFIED BY 'your-password';
-GRANT ALL ON havico.* TO 'havico'@'localhost';
-```
-
-### 2. Configure the backend
-
-Create a root `.env` file with:
-
-```dotenv
-NODE_ENV=development
-PORT=4000
-CORS_ORIGINS=http://localhost:5173
-
-DB_HOST=127.0.0.1
-DB_PORT=3306
-DB_USER=havico
-DB_PASSWORD=your-password
-DB_NAME=havico
-
-FIREBASE_PROJECT_ID=your-firebase-project-id
-FIREBASE_SERVICE_ACCOUNT_PATH=./firebase-service-account.json
-```
-
-Place the Firebase Admin service-account JSON in `backend/firebase-service-account.json`. The path `./firebase-service-account.json` matches the documented `cd backend` workflow. Alternatively, provide `FIREBASE_SERVICE_ACCOUNT_JSON`. Keep credentials out of version control.
-
-Then install and migrate:
-
-```bash
-cd backend
-npm install
-npm run migrate
-npm run dev
-```
-
-The API runs at `http://localhost:4000` by default.
-
-### 3. Configure the frontend
-
-Create `frontend/.env`:
-
-```dotenv
-VITE_API_URL=/api
-VITE_FIREBASE_API_KEY=your-api-key
-VITE_FIREBASE_AUTH_DOMAIN=your-project.firebaseapp.com
-VITE_FIREBASE_PROJECT_ID=your-project-id
-VITE_FIREBASE_APP_ID=your-app-id
-
-# Optional browser push settings
-VITE_FIREBASE_MESSAGING_SENDER_ID=your-sender-id
-VITE_FIREBASE_VAPID_KEY=your-vapid-key
-```
-
-Enable Email/Password and Google providers in Firebase Authentication, then add `localhost` to the authorized domains.
-
-```bash
-cd frontend
-npm install
-npm run dev
-```
-
-Open `http://localhost:5173`.
 
 ## Project status
 
