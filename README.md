@@ -68,10 +68,9 @@ For implementation details, request flow, database decisions, and module structu
 
 Havico is an actively developed personal productivity application. The core task, focus, habit, project, study, finance, goal, recovery, calendar, notification, analytics, and reflection surfaces are implemented across the frontend and backend.
 
-Before deployment, review [KNOWN_ISSUES.md](KNOWN_ISSUES.md), apply migrations to the target database, and verify Firebase credentials and live database behavior in the deployment environment.
+
 
 ## Documentation
 
 - [ARCHITECTURE.md](ARCHITECTURE.md) - system design and technical decisions
-- [DEVELOPMENT_PROGRESS.md](DEVELOPMENT_PROGRESS.md) - implementation progress
-- [KNOWN_ISSUES.md](KNOWN_ISSUES.md) - current limitations and remaining verification
+
