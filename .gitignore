@@ -8,3 +8,7 @@ firebase-service-account*.json
 .DS_Store
 .havico-local-db.json
 .havico-local-db.json.tmp
+ARCHITECTURE.md
+DEVELOPMENT.md
+TECHNICAL.md
+KNOWN_ISSUES.md
